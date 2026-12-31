@@ -53,6 +53,14 @@ class Settings(BaseSettings):
             database=self.postgres_db,
         )
 
+    postgres_test_db: str = "felinity_test"
+
+    @property
+    def test_database_url(self) -> URL:
+        return self.database_url.set(
+            database=self.postgres_test_db
+        )
+
 
 @lru_cache
 def get_settings() -> Settings:
